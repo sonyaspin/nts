@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>НТС — личный кабинет</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.p{font-family:Montserrat,sans-serif;color:#0F4C5C;background:#fff}
+.p-in{max-width:1280px;margin:0 auto;padding:0 48px;box-sizing:border-box}
+.p h2{margin:0 0 16px;font-size:34px;font-weight:700}
+.p h2:before{content:"";display:block;width:44px;height:3px;background:#3DAA85;margin-bottom:14px}
+.p-t{color:#5B6B73;font-size:15px;line-height:1.65}
+.p-btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-size:14px;font-weight:600;padding:15px 30px}
+.p-pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(15,76,92,.1)}
+.p-pill>div{display:flex;align-items:center;gap:18px;padding:26px 32px;font-weight:500;font-size:15px;line-height:1.35}
+.p-pill>div+div{border-left:1px solid #DCE5E8}
+.p-card{background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:28px 16px;text-align:center;font-weight:500;font-size:15px;line-height:1.35}
+.p-li{display:flex;gap:14px;align-items:center;font-size:14px;margin-bottom:14px}
+.p-li b{width:24px;height:24px;border-radius:50%;background:#CDEBDD;color:#1F7F5C;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.p-s{width:48px;height:48px;flex:none;fill:none;stroke:#1E5A78;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Mobile layout for personal cabinet */
+@media(max-width:768px){
+ html,body{max-width:100%;overflow-x:hidden}
+ .p{width:100%;max-width:100%;overflow-x:hidden}
+ .p .p-in{width:100%!important;max-width:100%!important;padding-left:18px!important;padding-right:18px!important;box-sizing:border-box!important}
+ .p>div:first-child>.p-in:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}
+ .p>div:first-child>.p-in:first-child>img{height:58px!important;width:auto!important;max-width:190px!important}
+ .p>div:first-child>.p-in:first-child>nav{display:flex!important;flex:none!important;width:100%!important;max-width:none!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:9px 14px!important;font-size:12px!important}
+ .p>div:first-child>.p-in:first-child>a:last-child{margin:0 auto!important;padding:10px 18px!important}
+ .p>div:first-child>.p-in:nth-child(2){padding-top:18px!important;padding-bottom:24px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+ .p h1{font-size:29px!important;line-height:1.2!important;overflow-wrap:anywhere}
+ .p .p-cab-layout{display:flex!important;flex-direction:column!important;gap:18px!important;padding-top:20px!important;padding-bottom:36px!important}
+ .p .p-cab-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;width:100%!important;box-sizing:border-box!important;padding:8px!important}
+ .p .p-cab-menu>a{min-width:0!important;padding:11px 9px!important;box-sizing:border-box!important;font-size:12px!important;line-height:1.35!important;overflow-wrap:anywhere}
+ .p .p-cab-menu>a:last-child{grid-column:1/-1!important;margin-top:6px!important}
+ .p .p-cab-layout>div:last-child{width:100%!important;min-width:0!important;gap:18px!important}
+ .p .p-cab-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .p .p-cab-stats>div{min-width:0!important;padding:16px!important;box-sizing:border-box!important;overflow-wrap:anywhere}
+ .p .p-cab-stats>div>div:nth-child(2){font-size:23px!important;line-height:1.2!important}
+ .p .p-cab-content{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .p .p-cab-content>div{min-width:0!important;padding:22px 18px!important;box-sizing:border-box!important}
+ .p input{max-width:100%!important;min-width:0!important}
+ .p .p-pay-types>div{flex:1 1 125px!important;min-width:0!important;padding:13px 10px!important;box-sizing:border-box!important;font-size:13px!important;overflow-wrap:anywhere}
+ .p .p-operation{align-items:center!important;min-width:0!important;overflow-wrap:anywhere}
+ .p .p-operation>span:first-child{min-width:0!important}
+ .p .p-operation>span:last-child{white-space:nowrap!important}
+ .p button{max-width:100%!important;box-sizing:border-box!important;padding:14px 28px!important}
+ .p>div[style*="background:#0E4A5A"] .p-in{justify-content:center!important;text-align:center!important;gap:18px!important}
+ .p>div[style*="background:#0E4A5A"] nav{justify-content:center!important;gap:14px!important}
+}
+@media(max-width:420px){
+ .p .p-in{padding-left:16px!important;padding-right:16px!important}
+ .p>div:first-child>.p-in:first-child>nav{gap:8px 11px!important;font-size:11px!important}
+ .p h1{font-size:27px!important}
+ .p .p-cab-stats{grid-template-columns:minmax(0,1fr)!important}
+ .p .p-cab-menu>a{font-size:11px!important}
+}
+/* Mobile override for the cabinet two-column shell */
+@media screen and (max-width:768px){
+ .p>div:nth-child(2)>.p-in{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;width:100%!important;min-width:0!important;padding-top:20px!important;padding-bottom:36px!important}
+ .p>div:nth-child(2)>.p-in>div:first-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .p>div:nth-child(2)>.p-in>div:first-child>a{min-width:0!important;overflow-wrap:anywhere!important}
+ .p>div:nth-child(2)>.p-in>div:first-child>a:last-child{grid-column:1/-1!important}
+ .p>div:nth-child(2)>.p-in>div:nth-child(2){display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;gap:18px!important}
+ .p>div:nth-child(2)>.p-in>div:nth-child(2)>div:first-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .p>div:nth-child(2)>.p-in>div:nth-child(2)>div:nth-child(2){display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .p>div:nth-child(2)>.p-in>div:nth-child(2)>div:nth-child(2)>div{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+}</style>
+</helmet>
+<div class="p">
+<div style="background:#EAF3F6"><div class="p-in" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px"><a href="./index.html" aria-label="На главную"><img src="./assets/b968b8bef1b2ecc83d6f514bc22fb478.png" alt="НТС Нальчикские тепловые сети" style="height:78px"></a><nav style="display:flex;flex:1;max-width:720px;min-width:0;justify-content:space-evenly;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:500"><a href="./index.html">Главная</a><a href="./abonentam.html">Абонентам</a><a href="./novosti.html">Новости</a><a href="./dokumenty.html">Документы</a><a href="./index.html#contacts">Контакты</a></nav><a href="./login.html" style="background:#0F4C5C;color:#fff;border:1px solid #0F4C5C;border-radius:999px;font-size:13px;font-weight:500;padding:12px 24px">Личный кабинет</a></div><div class="p-in" style="padding-top:20px;padding-bottom:36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end"><div><h1 style="margin:0 0 8px;font-size:36px;font-weight:700">Добрый день, [Имя]</h1><div class="p-t" style="font-size:14px">Лицевой счёт № [000000] · г. Нальчик, [адрес]</div></div><a href="#" style="font-weight:600;font-size:14px;border-bottom:1px solid #0F4C5C">Сменить лицевой счёт ›</a></div></div>
+<div style="background:#F3F8F9"><div class="p-in" class="p-cab-layout" style="padding-top:36px;padding-bottom:64px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px"><div class="p-cab-menu" style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:12px;align-self:start;display:flex;flex-direction:column;gap:2px"><a href="./kabinet.html" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Обзор</a><a href="./kabinet.html" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;background:#0F4C5C;color:#fff">Оплата</a><a href="#" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Передача показаний</a><a href="./istoriya.html" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">История начислений и оплат</a><a href="#" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Квитанции</a><a href="#" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Лицевые счета</a><a href="#" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Обращения</a><a href="#" style="padding:13px 16px;border-radius:10px;font-size:14px;font-weight:500;">Настройки</a><a href="./index.html" style="padding:13px 16px;font-size:14px;color:#7A8A92;border-top:1px solid #E1EAEC;margin-top:8px">Выйти</a></div><div style="display:flex;flex-direction:column;gap:24px"><div class="p-cab-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px"><div style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:24px"><div style="font-size:13px;color:#5B6B73">К оплате</div><div style="font-size:30px;font-weight:700;margin:8px 0 4px">[0,00] ₽</div><div style="font-size:13px;color:#5B6B73">за [месяц]</div></div><div style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:24px"><div style="font-size:13px;color:#5B6B73">Последний платёж</div><div style="font-size:30px;font-weight:700;margin:8px 0 4px">[0,00] ₽</div><div style="font-size:13px;color:#5B6B73">[дата]</div></div><div style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:24px"><div style="font-size:13px;color:#5B6B73">Показания</div><div style="font-size:30px;font-weight:700;margin:8px 0 4px">[дата]</div><div style="font-size:13px;color:#5B6B73">срок передачи: [уточнить]</div></div></div><div class="p-cab-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px"><div style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:32px"><h2 style="font-size:24px;margin:0 0 24px">Оплата</h2><label style="font-size:13px;color:#5B6B73" for="ls">Лицевой счёт</label><input id="ls" type="text" value="№ [000000], г. Нальчик, [адрес]" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #CFDDE0;border-radius:12px;font:inherit;font-size:15px;margin:6px 0 18px"><label style="font-size:13px;color:#5B6B73" for="sm">Сумма, ₽</label><input id="sm" type="text" value="[0,00]" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #CFDDE0;border-radius:12px;font:inherit;font-size:15px;margin:6px 0 18px"><div style="font-size:13px;color:#5B6B73;margin-bottom:8px">Способ оплаты</div><div class="p-pay-types" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px"><div style="flex:1;min-width:140px;padding:16px;border-radius:12px;font-size:14px;font-weight:500;border:2px solid #0F4C5C;background:#EAF3F6">Банковская карта</div><div style="flex:1;min-width:140px;padding:16px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid #CFDDE0">СБП</div><div style="flex:1;min-width:140px;padding:16px;border-radius:12px;font-size:14px;font-weight:500;border:1px solid #CFDDE0">Квитанция по QR-коду</div></div><button type="button" style="background:#1F7F47;color:#fff;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:15px;padding:16px 36px;cursor:pointer">Оплатить</button></div><div style="background:#fff;border-radius:18px;box-shadow:0 4px 20px rgba(15,76,92,.08);padding:28px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-size:18px;font-weight:700">Последние операции</div><a href="./istoriya.html" style="font-weight:600;font-size:14px;border-bottom:1px solid #0F4C5C">Вся история ›</a></div><div class="p-operation" style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #E1EAEC;font-size:14px"><span>[Дата]<br><span style="color:#7A8A92;font-size:13px">Оплата</span></span><span style="font-weight:600">[0,00] ₽</span></div><div class="p-operation" style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #E1EAEC;font-size:14px"><span>[Дата]<br><span style="color:#7A8A92;font-size:13px">Оплата</span></span><span style="font-weight:600">[0,00] ₽</span></div><div class="p-operation" style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #E1EAEC;font-size:14px"><span>[Дата]<br><span style="color:#7A8A92;font-size:13px">Начисление</span></span><span style="font-weight:600">[0,00] ₽</span></div></div></div></div></div></div>
+<div style="background:#0E4A5A;color:#fff"><div class="p-in" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px"><img src="./assets/14d061f87d4b0c13608f18dae6c52f24.png" alt="НТС Нальчикские тепловые сети" style="height:70px"><nav style="display:flex;gap:28px;font-size:13px;flex-wrap:wrap"><a href="./index.html">Главная</a><a href="./abonentam.html">Абонентам</a><a href="./novosti.html">Новости</a><a href="./dokumenty.html">Документы</a><a href="./index.html#contacts">Контакты</a></nav><div style="font-size:13px;line-height:1.6">+7 (8662) 44-22-02<br>nts-nalchik@mail.ru</div><a href="./index.html#contacts" style="border:1px solid #fff;border-radius:999px;font-size:12px;padding:11px 24px">Обратная связь</a></div>
+<div class="p-in" style="border-top:1px solid #2C6B7A;padding-top:20px;padding-bottom:24px;font-size:12px;color:#B8D2D8">© 2026 ООО «Нальчикские тепловые сети». Все права защищены.</div>
+</div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1250}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
