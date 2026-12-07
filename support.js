@@ -256,9 +256,12 @@
     document.getElementById('nts-cookie-modal-accept').addEventListener('click', acceptCookies);
 
     document.getElementById('nts-cookie-more').addEventListener('click', () => {
-      // Когда появится отдельный документ/страница, вместо открытия заглушки можно сделать:
-      // window.location.href = './cookie-policy.html';
-      modal.classList.add('is-open');
+      const link = document.createElement('a');
+      link.href = './personal-data.docx';
+      link.download = 'personal-data.docx';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     });
 
     document.getElementById('nts-cookie-modal-close').addEventListener('click', () => {
